@@ -1,0 +1,28 @@
+{
+  "name": "@fabyosk/skr",
+  "version": "1.0.0-rc.2",
+  "description": "A CLI tool to import and export env files to and from gopass",
+  "author": "Fábio Alves @FabyoSK",
+  "main": "skr.js",
+  "bin": {
+    "skr": "./build/skr"
+  },
+  "scripts": {
+    "start": "bun run index.js",
+    "build": "bun build ./index.js --compile --outfile ./build/skr"
+  },
+  "keywords": [
+    "gopass",
+    "env",
+    "cli"
+  ],
+  "license": "MIT",
+  "files": [
+    "/build"
+  ],
+  "dependencies": {
+    "@inquirer/prompts": "^8.1.0",
+    "ora": "^9.0.0",
+    "picocolors": "^1.1.1"
+  }
+}
