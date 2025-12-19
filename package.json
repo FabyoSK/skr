@@ -1,6 +1,6 @@
 {
   "name": "@fabyosk/skr",
-  "version": "1.0.0-rc.38",
+  "version": "1.0.1",
   "description": "A CLI tool to import and export env files to and from gopass",
   "author": "Fábio Alves @FabyoSK",
   "main": "index.js",

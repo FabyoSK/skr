@@ -12,7 +12,7 @@ const importEnv = async () => {
     const files = await readdir('.');
     const envFiles = files.filter((file) => file.includes('.env'));
 
-    if (!envFiles) {
+    if (!envFiles.length || envFiles.length === 0) {
         errorLogger("No env files found");
     }
 
