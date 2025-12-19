@@ -1,5 +1,5 @@
-import { $ } from "bun";
-import { readdir } from "node:fs/promises";
+import { readdir, writeFile } from "node:fs/promises";
+import { $, execa } from 'execa';
 import { askInput, autocomplete, printHelp } from "./helpers.js";
 import ora from "ora";
 
@@ -21,7 +21,8 @@ const importEnv = async () => {
         placeholder: "Select an env file:",
     });
 
-    const listGopassWorkspaces = await $`gopass list --flat`.text();
+    const { stdout: listGopassWorkspaces } = await $`gopass list --flat`;
+
     const selectedGopassWorkspace = await autocomplete({
         list: listGopassWorkspaces.split('\n').map(
             (workspace) => {
@@ -46,7 +47,7 @@ const importEnv = async () => {
 };
 
 const exportEnv = async () => {
-    const listGopassWorkspaces = await $`gopass list --flat`.text();
+    const { stdout: listGopassWorkspaces } = await $`gopass list --flat`;
     const selectedGopassWorkspace = await autocomplete({
         list: listGopassWorkspaces.split('\n').map(
             (workspace) => {
@@ -65,7 +66,10 @@ const exportEnv = async () => {
         defaultValue: '.env',
     });
 
-    await $`gopass cat ${selectedGopassWorkspace} > ${outputFileName}`;
+    const spinner = ora('Exporting gopass workspace to env file').start();
+    const { stdout } = await $`gopass cat ${selectedGopassWorkspace}`;
+    await writeFile(outputFileName, stdout);
+    spinner.succeed();
 };
 
 if (!process.argv[2]) {

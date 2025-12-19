@@ -1,4 +1,4 @@
-import { fs } from "bun";
+import { readdir } from "node:fs/promises";
 import { input, select, search } from "@inquirer/prompts";
 import pc from "picocolors";
 
@@ -32,7 +32,7 @@ export const searchFiles = async ({ placeholder, criteria }) => {
                 return [];
             }
 
-            const files = fs.readdirSync(input);
+            const files = await readdir(input);
 
             if (criteria) {
                 return files.filter(criteria);
